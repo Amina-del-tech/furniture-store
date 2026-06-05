@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Shop Catalog — Zelvora Premium Furniture</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="css/style.css"/>
+</head>
+<body>
+
+  <!-- ANNOUNCEMENT -->
+  <div class="ann-bar" id="ann-bar">
+    <span>✦ Free Delivery on orders above Rs. 20,000 &nbsp;|&nbsp; Summer Sale — Up to 50% OFF ✦</span>
+    <button onclick="document.getElementById('ann-bar').style.display='none'">✕</button>
+  </div>
+
+  <!-- NAVBAR -->
+  <header class="header" id="header">
+    <div class="header-inner">
+
+      <button class="ham" id="ham" aria-label="Menu">
+        <span></span><span></span><span></span>
+      </button>
+
+      <a href="index.html" class="logo">
+        <span class="logo-z">Z</span>elvora
+      </a>
+
+      <nav class="nav">
+        <a href="index.html" class="nav-a">Home</a>
+        <div class="nav-drop">
+          <a href="shop.html" class="nav-a active">Shop <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg></a>
+          <div class="dropdown">
+            <a href="shop.html?cat=living">Living Room</a>
+            <a href="shop.html?cat=bedroom">Bedroom</a>
+            <a href="shop.html?cat=dining">Dining</a>
+            <a href="shop.html?cat=kitchen">Kitchen</a>
+            <a href="shop.html?cat=office">Office</a>
+            <a href="shop.html?cat=wardrobe">Wardrobes</a>
+          </div>
+        </div>
+        <a href="index.html#new" class="nav-a">New Arrivals</a>
+        <a href="index.html#about" class="nav-a">About</a>
+        <a href="index.html#contact" class="nav-a">Contact</a>
+        <a href="shop.html?sale=1" class="nav-a sale-link">Sale</a>
+      </nav>
+
+      <div class="header-icons">
+        <button class="ico-btn" id="search-btn" aria-label="Search">
+          <svg width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.7" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+        </button>
+        <button class="ico-btn" id="profile-btn" aria-label="Account">
+          <svg width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.7" viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+        </button>
+        <button class="ico-btn cart-ico" id="wishlist-btn" aria-label="Wishlist">
+          <svg width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.7" viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+          <span class="cart-dot" id="wishlist-dot">0</span>
+        </button>
+        <button class="ico-btn cart-ico" id="cart-btn" aria-label="Inquiry List">
+          <svg width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.7" viewBox="0 0 24 24"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+          <span class="cart-dot" id="cart-dot">0</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Search overlay -->
+    <div class="search-drop" id="search-drop">
+      <input id="search-inp" type="text" placeholder="Search furniture, rooms, styles…"/>
+      <button onclick="closeSearch()">
+        <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <!-- MOBILE NAV -->
+  <div class="mob-nav" id="mob-nav">
+    <a href="index.html">Home</a>
+    <a href="shop.html">Shop All</a>
+    <a href="shop.html?cat=living">Living Room</a>
+    <a href="shop.html?cat=bedroom">Bedroom</a>
+    <a href="shop.html?cat=dining">Dining</a>
+    <a href="shop.html?cat=kitchen">Kitchen</a>
+    <a href="shop.html?sale=1" class="sale-link">Sale 🔥</a>
+  </div>
+
+  <!-- SHOP HERO BANNER -->
+  <section class="shop-hero">
+    <div class="wrap">
+      <div class="breadcrumb"><a href="index.html">Home</a> / <span>Shop Catalog</span></div>
+      <h1>Our Furniture Catalog</h1>
+      <p>Premium Pakistani craftsmanship — solid wood builds designed to last a lifetime.</p>
+    </div>
+  </section>
+
+  <!-- SHOP MAIN SECTION -->
+  <section class="shop-body">
+    <div class="wrap shop-layout">
+
+      <!-- FIX #11: Mobile filter toggle button -->
+      <button class="mobile-filter-toggle" id="mobile-filter-toggle" onclick="document.querySelector('.sidebar').classList.toggle('open')">
+        <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><line x1="4" y1="6" x2="20" y2="6"/><line x1="8" y1="12" x2="20" y2="12"/><line x1="12" y1="18" x2="20" y2="18"/></svg>
+        Filter &amp; Sort
+      </button>
+      
+      <!-- FILTER SIDEBAR -->
+      <aside class="sidebar" id="filter-sidebar">
+        <div class="sb-block">
+          <h4>Categories</h4>
+          <label class="sb-check">
+            <input type="checkbox" name="cat" value="living"> Living Room <em id="count-living">(0)</em>
+          </label>
+          <label class="sb-check">
+            <input type="checkbox" name="cat" value="bedroom"> Bedroom <em id="count-bedroom">(0)</em>
+          </label>
+          <label class="sb-check">
+            <input type="checkbox" name="cat" value="dining"> Dining Room <em id="count-dining">(0)</em>
+          </label>
+          <label class="sb-check">
+            <input type="checkbox" name="cat" value="kitchen"> Kitchen <em id="count-kitchen">(0)</em>
+          </label>
+          <label class="sb-check">
+            <input type="checkbox" name="cat" value="office"> Office <em id="count-office">(0)</em>
+          </label>
+          <label class="sb-check">
+            <input type="checkbox" name="cat" value="wardrobe"> Wardrobes <em id="count-wardrobe">(0)</em>
+          </label>
+        </div>
+
+        <div class="sb-block">
+          <h4>Special Offers</h4>
+          <label class="sb-check">
+            <input type="checkbox" name="sale" value="1"> On Sale <em id="count-sale">(0)</em>
+          </label>
+        </div>
+
+        <div class="sb-block">
+          <h4>Filter by Price</h4>
+          <div class="price-row">
+            <input type="number" id="price-min" placeholder="Min (PKR)">
+            <input type="number" id="price-max" placeholder="Max (PKR)">
+          </div>
+          <button class="apply-btn" onclick="applyFilters()">Apply Budget</button>
+        </div>
+      </aside>
+
+      <!-- CATALOG CONTAINER -->
+      <main class="shop-main">
+        <div class="shop-bar">
+          <div class="shop-count" id="shop-count">Showing 12 products</div>
+          <select class="sort-sel" id="sort-sel">
+            <option value="default">Default sorting</option>
+            <option value="price-asc">Price: Low to High</option>
+            <option value="price-desc">Price: High to Low</option>
+            <option value="name-asc">Name: A to Z</option>
+          </select>
+        </div>
+
+        <div class="shop-grid" id="shop-grid">
+          <!-- Populated Dynamically -->
+        </div>
+      </main>
+
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="wrap footer-top">
+      <div class="footer-brand">
+        <a href="index.html" class="logo logo-light"><span class="logo-z">Z</span>elvora</a>
+        <p>Premium furniture for modern Pakistani homes. Quality you can feel, style you'll love.</p>
+        <div class="socials">
+          <a href="https://www.facebook.com/zelvorafurniture" target="_blank" rel="noopener" aria-label="Facebook"><svg width="17" height="17" fill="currentColor" viewBox="0 0 24 24"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg></a>
+          <a href="https://www.instagram.com/zelvorafurniture" target="_blank" rel="noopener" aria-label="Instagram"><svg width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg></a>
+          <a href="https://www.youtube.com/@zelvorafurniture" target="_blank" rel="noopener" aria-label="YouTube"><svg width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path d="M22.54 6.42a2.78 2.78 0 0 0-1.95-1.95C18.88 4 12 4 12 4s-6.88 0-8.59.47a2.78 2.78 0 0 0-1.95 1.95C1 8.13 1 12 1 12s0 3.87.46 5.58a2.78 2.78 0 0 0 1.95 1.95C5.12 20 12 20 12 20s6.88 0 8.59-.47a2.78 2.78 0 0 0 1.95-1.95C23 15.87 23 12 23 12s0-3.87-.46-5.58z"/><polygon points="9.75 15.02 15.5 12 9.75 8.98 9.75 15.02" fill="currentColor" stroke="none"/></svg></a>
+          <a href="https://www.tiktok.com/@zelvorafurniture" target="_blank" rel="noopener" aria-label="TikTok"><svg width="17" height="17" fill="currentColor" viewBox="0 0 24 24"><path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-2.88 2.5 2.89 2.89 0 0 1-2.89-2.89 2.89 2.89 0 0 1 2.89-2.89c.28 0 .54.04.79.1V9.01a6.34 6.34 0 0 0-6.13 6.33 6.34 6.34 0 0 0 6.34 6.34 6.34 6.34 0 0 0 6.33-6.34V8.69a8.18 8.18 0 0 0 4.78 1.52V6.76a4.85 4.85 0 0 1-1.01-.07z"/></svg></a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h4>Shop</h4>
+        <a href="shop.html">All Products</a>
+        <a href="shop.html?f=new">New Arrivals</a>
+        <a href="shop.html?sale=1">Sale Items</a>
+        <a href="shop.html?cat=living">Living Room</a>
+        <a href="shop.html?cat=bedroom">Bedroom</a>
+        <a href="shop.html?cat=kitchen">Kitchen</a>
+      </div>
+      <div class="footer-col">
+        <h4>Customer Care</h4>
+        <a href="#contact">Track Your Order</a>
+        <a href="#contact">Return Policy</a>
+        <a href="#contact">Warranty Info</a>
+        <a href="#contact">FAQs</a>
+        <a href="#contact">Contact Us</a>
+        <a href="#contact">Book a Consultation</a>
+      </div>
+      <div class="footer-col">
+        <h4>Company</h4>
+        <a href="index.html#about">About Zelvora</a>
+        <a href="mailto:careers@zelvora.pk">Careers</a>
+        <a href="#contact">Showroom Locations</a>
+        <a href="mailto:press@zelvora.pk">Press</a>
+        <a href="#contact">Privacy Policy</a>
+      </div>
+    </div>
+    <div class="footer-btm">
+      <p>© 2026 Zelvora. All rights reserved. &nbsp;|&nbsp; Made with ♥ in Pakistan</p>
+      <div class="pay-icons">
+        <span>JazzCash</span>
+        <span>EasyPaisa</span>
+        <span>Visa</span>
+        <span>Mastercard</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- INQUIRY SIDEBAR -->
+  <div class="cart-backdrop" id="cart-backdrop" onclick="closeCart()"></div>
+  <div class="cart-sidebar" id="cart-sidebar">
+    <div class="cart-head">
+      <h3>Inquiry List</h3>
+      <button onclick="closeCart()">✕</button>
+    </div>
+    <div class="cart-items" id="cart-items"><p class="cart-empty">Your inquiry list is empty.</p></div>
+    <div class="cart-foot">
+      <div class="cart-total"><span>Total Estimated</span><strong id="cart-total-val">Rs. 0</strong></div>
+      <a href="#" class="btn-pri full" onclick="sendInquiryWhatsApp(event)">Send WhatsApp Inquiry</a>
+    </div>
+  </div>
+
+  <!-- WISHLIST SIDEBAR -->
+  <div class="cart-backdrop" id="wishlist-backdrop" onclick="closeWishlistSidebar()"></div>
+  <div class="cart-sidebar" id="wishlist-sidebar">
+    <div class="cart-head">
+      <h3>Wishlist Favorites</h3>
+      <button onclick="closeWishlistSidebar()">✕</button>
+    </div>
+    <div class="cart-items" id="wishlist-items"><p class="cart-empty">Your wishlist is empty.</p></div>
+    <div class="cart-foot">
+      <button class="btn-pri full" onclick="addAllWishlistToInquiry(event)">Add All to Inquiry List</button>
+    </div>
+  </div>
+
+  <!-- PROFILE SIDEBAR -->
+  <div class="cart-backdrop" id="profile-backdrop" onclick="closeProfileSidebar()"></div>
+  <div class="cart-sidebar" id="profile-sidebar">
+    <div class="cart-head">
+      <h3>Customer Profile</h3>
+      <button onclick="closeProfileSidebar()">✕</button>
+    </div>
+    <div class="cart-items" style="padding: 24px; display: flex; flex-direction: column; gap: 16px; overflow-y: auto;">
+      <p style="font-size: 13.5px; color: var(--muted); margin-bottom: 8px; line-height: 1.5;">
+        Save your contact details locally to speed up WhatsApp catalog inquiries.
+      </p>
+      <div class="fg">
+        <label>Your Name</label>
+        <input type="text" id="prof-name" placeholder="E.g., Ayesha Khan">
+      </div>
+      <div class="fg">
+        <label>Phone Number</label>
+        <input type="tel" id="prof-phone" placeholder="E.g., +92 300 1234567">
+      </div>
+      <div class="fg">
+        <label>Delivery City</label>
+        <input type="text" id="prof-city" placeholder="E.g., Lahore">
+      </div>
+      <div class="fg">
+        <label>Delivery Address</label>
+        <textarea id="prof-address" rows="3" placeholder="E.g., Gulberg III" style="resize: none;"></textarea>
+      </div>
+      <button class="btn-pri" style="margin-top: 8px;" onclick="saveProfile(event)">Save Details</button>
+      <p id="prof-saved-msg" style="display: none; color: #2c7a2c; font-size: 13.5px; text-align: center; font-weight: 500;">✓ Profile saved locally!</p>
+    </div>
+  </div>
+
+  <script src="js/script.js"></script>
+  
+  <!-- INTERACTIVE FILTER LOGIC FOR CATALOG (Fixed) -->
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      setTimeout(() => {
+        initShopFilters();
+      }, 50);
+    });
+
+    function initShopFilters() {
+      const products = window.PRODUCTS || [];
+      const shopGrid = document.getElementById('shop-grid');
+      
+      if (!shopGrid || products.length === 0) return;
+
+      const catChecks = document.querySelectorAll('input[name="cat"]');
+      const saleCheck = document.querySelector('input[name="sale"]');
+      const priceMinInput = document.getElementById('price-min');
+      const priceMaxInput = document.getElementById('price-max');
+      const sortSel = document.getElementById('sort-sel');
+      const shopCount = document.getElementById('shop-count');
+
+      // FIX #4: Read URL params fresh each time inside renderShopCatalog, not via stale closure
+      // FIX #10: Also handle ?f=new parameter
+      const initParams = new URLSearchParams(window.location.search);
+      const paramCat = initParams.get('cat');
+      const paramSale = initParams.get('sale');
+      const paramNew = initParams.get('f'); // FIX #10: handle ?f=new
+
+      // Pre-check filter boxes from URL routing
+      if (paramCat) {
+        catChecks.forEach(check => {
+          if (check.value === paramCat) check.checked = true;
+        });
+      }
+      if (paramSale === '1') {
+        if (saleCheck) saleCheck.checked = true;
+      }
+
+      // Populate sidebar category item counts dynamically
+      function updateSidebarCounts() {
+        const categories = ['living', 'bedroom', 'dining', 'kitchen', 'office', 'wardrobe'];
+        categories.forEach(cat => {
+          const count = products.filter(p => p.category === cat).length;
+          const el = document.getElementById(`count-${cat}`);
+          if (el) el.textContent = `(${count})`;
+        });
+        const saleCount = products.filter(p => p.isSale).length;
+        const saleEl = document.getElementById('count-sale');
+        if (saleEl) saleEl.textContent = `(${saleCount})`;
+      }
+
+      updateSidebarCounts();
+
+      // Core filter and render pipeline
+      window.renderShopCatalog = function() {
+        // FIX #4: Read fresh URL params each render call
+        const currentParams = new URLSearchParams(window.location.search);
+        let filtered = [...products];
+
+        // 1. Filter by category checkboxes
+        const checkedCats = Array.from(catChecks).filter(c => c.checked).map(c => c.value);
+        if (checkedCats.length > 0) {
+          filtered = filtered.filter(p => checkedCats.includes(p.category));
+        }
+
+        // 2. Filter by special offers (Sale)
+        if (saleCheck && saleCheck.checked) {
+          filtered = filtered.filter(p => p.isSale);
+        }
+
+        // FIX #10: Handle ?f=new — filter to only new arrivals
+        const paramF = currentParams.get('f');
+        if (paramF === 'new') {
+          filtered = filtered.filter(p => p.isNew);
+          const subtitle = document.querySelector('.shop-hero p');
+          if (subtitle && !subtitle.dataset.modified) {
+            subtitle.innerHTML = `Showing <strong>New Arrivals</strong> &bull; <a href="shop.html" style="color:var(--tan); text-decoration:underline;">Show All Furniture</a>`;
+            subtitle.dataset.modified = '1';
+          }
+        }
+
+        // 3. Filter by search query from URL parameter
+        const activeSearch = currentParams.get('search');
+        if (activeSearch) {
+          const query = activeSearch.toLowerCase().trim();
+          filtered = filtered.filter(p => 
+            p.name.toLowerCase().includes(query) || 
+            p.categoryLabel.toLowerCase().includes(query)
+          );
+          const subtitle = document.querySelector('.shop-hero p');
+          if (subtitle && !subtitle.dataset.modified) {
+            subtitle.innerHTML = `Showing results matching <strong>"${activeSearch}"</strong> &bull; <a href="shop.html" style="color:var(--tan); text-decoration:underline;">Show All Furniture</a>`;
+            subtitle.dataset.modified = '1';
+          }
+        }
+
+        // 4. Filter by price bounds
+        const minVal = parseFloat(priceMinInput.value);
+        const maxVal = parseFloat(priceMaxInput.value);
+        if (!isNaN(minVal)) {
+          filtered = filtered.filter(p => p.price >= minVal);
+        }
+        if (!isNaN(maxVal)) {
+          filtered = filtered.filter(p => p.price <= maxVal);
+        }
+
+        // 5. Apply sorting
+        const sortVal = sortSel.value;
+        if (sortVal === 'price-asc') {
+          filtered.sort((a, b) => a.price - b.price);
+        } else if (sortVal === 'price-desc') {
+          filtered.sort((a, b) => b.price - a.price);
+        } else if (sortVal === 'name-asc') {
+          filtered.sort((a, b) => a.name.localeCompare(b.name));
+        }
+
+        // 6. Update product total counts
+        if (shopCount) {
+          shopCount.textContent = `Showing ${filtered.length} products`;
+        }
+
+        // 7. Render card nodes using script.js shared rendering functions
+        if (typeof window.renderGrid === 'function') {
+          window.renderGrid(filtered, shopGrid);
+        }
+      };
+
+      // Add event bindings
+      catChecks.forEach(c => c.addEventListener('change', window.renderShopCatalog));
+      if (saleCheck) saleCheck.addEventListener('change', window.renderShopCatalog);
+      if (sortSel) sortSel.addEventListener('change', window.renderShopCatalog);
+
+      window.applyFilters = function() {
+        window.renderShopCatalog();
+      };
+
+      // Initial execute
+      window.renderShopCatalog();
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,476 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Zelvora — Premium Furniture Pakistan</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="css/style.css"/>
+</head>
+<body>
+
+  <!-- ANNOUNCEMENT -->
+  <div class="ann-bar" id="ann-bar">
+    <span>✦ Free Delivery on orders above Rs. 20,000 &nbsp;|&nbsp; Summer Sale — Up to 50% OFF ✦</span>
+    <button onclick="document.getElementById('ann-bar').style.display='none'">✕</button>
+  </div>
+
+  <!-- NAVBAR -->
+  <header class="header" id="header">
+    <div class="header-inner">
+
+      <button class="ham" id="ham" aria-label="Menu">
+        <span></span><span></span><span></span>
+      </button>
+
+      <a href="index.html" class="logo">
+        <span class="logo-z">Z</span>elvora
+      </a>
+
+      <nav class="nav">
+        <a href="index.html" class="nav-a active">Home</a>
+        <div class="nav-drop">
+          <a href="shop.html" class="nav-a">Shop <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg></a>
+          <div class="dropdown">
+            <a href="shop.html?cat=living">Living Room</a>
+            <a href="shop.html?cat=bedroom">Bedroom</a>
+            <a href="shop.html?cat=dining">Dining</a>
+            <a href="shop.html?cat=kitchen">Kitchen</a>
+            <a href="shop.html?cat=office">Office</a>
+            <a href="shop.html?cat=wardrobe">Wardrobes</a>
+          </div>
+        </div>
+        <a href="index.html#new" class="nav-a">New Arrivals</a>
+        <a href="index.html#about" class="nav-a">About</a>
+        <a href="index.html#contact" class="nav-a">Contact</a>
+        <a href="shop.html?sale=1" class="nav-a sale-link">Sale</a>
+      </nav>
+
+      <div class="header-icons">
+        <button class="ico-btn" id="search-btn" aria-label="Search">
+          <svg width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.7" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+        </button>
+        <button class="ico-btn" id="profile-btn" aria-label="Account">
+          <svg width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.7" viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+        </button>
+        <button class="ico-btn cart-ico" id="wishlist-btn" aria-label="Wishlist">
+          <svg width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.7" viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+          <span class="cart-dot" id="wishlist-dot">0</span>
+        </button>
+        <button class="ico-btn cart-ico" id="cart-btn" aria-label="Cart">
+          <svg width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.7" viewBox="0 0 24 24"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+          <span class="cart-dot" id="cart-dot">0</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Search overlay -->
+    <div class="search-drop" id="search-drop">
+      <input id="search-inp" type="text" placeholder="Search furniture, rooms, styles…"/>
+      <button onclick="closeSearch()">
+        <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <!-- MOBILE NAV -->
+  <div class="mob-nav" id="mob-nav">
+    <a href="index.html">Home</a>
+    <a href="shop.html">Shop All</a>
+    <a href="shop.html?cat=living">Living Room</a>
+    <a href="shop.html?cat=bedroom">Bedroom</a>
+    <a href="shop.html?cat=dining">Dining</a>
+    <a href="shop.html?cat=kitchen">Kitchen</a>
+    <a href="shop.html?sale=1" class="sale-link">Sale 🔥</a>
+  </div>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-slides" id="hero-slides">
+      <div class="hero-slide active" style="background-image:url('https://images.unsplash.com/photo-1555041469-a586c61ea9bc?w=1600&q=80')">
+        <div class="hero-overlay"></div>
+        <div class="hero-text">
+          <p class="hero-sub-label">New Collection 2025</p>
+          <h1>Crafted for the<br><em>Art of Living</em></h1>
+          <p class="hero-desc">Premium furniture for modern Pakistani homes — where timeless craft meets contemporary elegance.</p>
+          <div class="hero-actions">
+            <a href="shop.html" class="btn-pri">Explore Collection</a>
+            <a href="#new" class="btn-ghost">New Arrivals</a>
+          </div>
+        </div>
+      </div>
+      <div class="hero-slide" style="background-image:url('https://images.unsplash.com/photo-1616486338812-3dadae4b4ace?w=1600&q=80')">
+        <div class="hero-overlay"></div>
+        <div class="hero-text">
+          <p class="hero-sub-label">Summer Sale — Up to 50% Off</p>
+          <h1>Bedroom Sets<br><em>Redefined</em></h1>
+          <p class="hero-desc">Transform your bedroom into a sanctuary of comfort and style.</p>
+          <div class="hero-actions">
+            <a href="shop.html?cat=bedroom" class="btn-pri">Shop Bedroom</a>
+            <a href="shop.html?sale=1" class="btn-ghost">View Sale</a>
+          </div>
+        </div>
+      </div>
+      <div class="hero-slide" style="background-image:url('https://images.unsplash.com/photo-1484101403633-562f891dc89a?w=1600&q=80')">
+        <div class="hero-overlay"></div>
+        <div class="hero-text">
+          <p class="hero-sub-label">Kitchen & Dining</p>
+          <h1>Where Family<br><em>Comes Together</em></h1>
+          <p class="hero-desc">Beautifully crafted kitchens and dining sets for every home.</p>
+          <div class="hero-actions">
+            <a href="shop.html?cat=dining" class="btn-pri">Shop Dining</a>
+            <a href="shop.html?cat=kitchen" class="btn-ghost">View Kitchens</a>
+          </div>
+        </div>
+      </div>
+    </div>
+    <!-- Slider controls -->
+    <div class="hero-dots" id="hero-dots">
+      <button class="hdot active" onclick="goSlide(0)"></button>
+      <button class="hdot" onclick="goSlide(1)"></button>
+      <button class="hdot" onclick="goSlide(2)"></button>
+    </div>
+    <button class="hero-arr hero-prev" onclick="prevSlide()">&#8592;</button>
+    <button class="hero-arr hero-next" onclick="nextSlide()">&#8594;</button>
+    <!-- Sale badge -->
+    <div class="sale-circle">
+      <span>50%</span>
+      <small>OFF</small>
+    </div>
+  </section>
+
+  <!-- TRUST BAR -->
+  <div class="trust-bar">
+    <div class="trust-item">
+      <svg width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24"><rect x="1" y="3" width="15" height="13" rx="1"/><path d="m16 8 5 5v5h-5"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg>
+      <div><b>Free Delivery</b><span>Orders above Rs. 20,000</span></div>
+    </div>
+    <div class="trust-sep"></div>
+    <div class="trust-item">
+      <svg width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+      <div><b>3-Year Warranty</b><span>On all products</span></div>
+    </div>
+    <div class="trust-sep"></div>
+    <div class="trust-item">
+      <svg width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24"><polyline points="1 4 1 10 7 10"/><path d="M3.51 15a9 9 0 1 0 .49-4.34"/></svg>
+      <div><b>Easy Returns</b><span>30-day return policy</span></div>
+    </div>
+    <div class="trust-sep"></div>
+    <div class="trust-item">
+      <svg width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24"><rect x="1" y="4" width="22" height="16" rx="2"/><line x1="1" y1="10" x2="23" y2="10"/></svg>
+      <div><b>Secure Payment</b><span>100% safe checkout</span></div>
+    </div>
+  </div>
+
+  <!-- CATEGORIES -->
+  <section class="sec" id="categories">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <p class="sec-label">Browse by Room</p>
+          <h2 class="sec-title">Shop by <span>Category</span></h2>
+        </div>
+        <a href="shop.html" class="link-more">View All Products →</a>
+      </div>
+      <div class="cat-grid">
+        <a href="shop.html?cat=living" class="cat-card" style="background-image:url('https://images.unsplash.com/photo-1567016432779-094069958ea5?w=600&q=80')">
+          <div class="cat-overlay"></div>
+          <div class="cat-info"><h3>Living Room</h3><p>2 Products</p></div>
+        </a>
+        <a href="shop.html?cat=bedroom" class="cat-card" style="background-image:url('https://images.unsplash.com/photo-1618221469555-7f3ad97540d6?w=600&q=80')">
+          <div class="cat-overlay"></div>
+          <div class="cat-info"><h3>Bedroom</h3><p>3 Products</p></div>
+        </a>
+        <a href="shop.html?cat=dining" class="cat-card" style="background-image:url('https://images.unsplash.com/photo-1577140917170-285929fb55b7?w=600&q=80')">
+          <div class="cat-overlay"></div>
+          <div class="cat-info"><h3>Dining</h3><p>2 Products</p></div>
+        </a>
+        <a href="shop.html?cat=kitchen" class="cat-card" style="background-image:url('https://images.unsplash.com/photo-1556909114-f6e7ad7d3136?w=600&q=80')">
+          <div class="cat-overlay"></div>
+          <div class="cat-info"><h3>Kitchen</h3><p>1 Product</p></div>
+        </a>
+        <a href="shop.html?cat=office" class="cat-card" style="background-image:url('https://images.unsplash.com/photo-1593642632559-0c6d3fc62b89?w=600&q=80')">
+          <div class="cat-overlay"></div>
+          <div class="cat-info"><h3>Office</h3><p>3 Products</p></div>
+        </a>
+        <a href="shop.html?cat=wardrobe" class="cat-card" style="background-image:url('https://images.unsplash.com/photo-1558997519-83ea9252edf8?w=600&q=80')">
+          <div class="cat-overlay"></div>
+          <div class="cat-info"><h3>Wardrobes</h3><p>1 Product</p></div>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- NEW ARRIVALS -->
+  <section class="sec bg-cream" id="new">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <p class="sec-label">Just In</p>
+          <h2 class="sec-title">New <span>Arrivals</span></h2>
+        </div>
+        <div class="filter-row" id="filter-tabs">
+          <button class="ftab active" data-f="all">All</button>
+          <button class="ftab" data-f="living">Living</button>
+          <button class="ftab" data-f="bedroom">Bedroom</button>
+          <button class="ftab" data-f="dining">Dining</button>
+          <button class="ftab" data-f="sale">On Sale</button>
+        </div>
+      </div>
+      <div class="prod-grid" id="prod-grid"></div>
+      <div class="center-btn">
+        <a href="shop.html" class="btn-outline">View All Products</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROMO SPLIT BANNER -->
+  <section class="promo-split">
+    <div class="promo-half" style="background-image:url('https://images.unsplash.com/photo-1631679706909-1844bbd07221?w=800&q=80')">
+      <div class="promo-overlay"></div>
+      <div class="promo-txt">
+        <p>Up to 40% Off</p>
+        <h3>Living Room<br>Collection</h3>
+        <a href="shop.html?cat=living" class="btn-pri-sm">Shop Now</a>
+      </div>
+    </div>
+    <div class="promo-half" style="background-image:url('https://images.unsplash.com/photo-1505693416388-ac5ce068fe85?w=800&q=80')">
+      <div class="promo-overlay"></div>
+      <div class="promo-txt">
+        <p>New Season</p>
+        <h3>Bedroom<br>Essentials</h3>
+        <a href="shop.html?cat=bedroom" class="btn-pri-sm">Shop Now</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- BESTSELLERS -->
+  <section class="sec" id="best">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <p class="sec-label">Most Loved</p>
+          <h2 class="sec-title">Best <span>Sellers</span></h2>
+        </div>
+        <a href="shop.html" class="link-more">See All →</a>
+      </div>
+      <div class="prod-grid" id="best-grid"></div>
+    </div>
+  </section>
+
+  <!-- ABOUT STRIP -->
+  <section class="about-strip" id="about">
+    <div class="about-img" style="background-image:url('https://images.unsplash.com/photo-1586023492125-27b2c045efd7?w=900&q=80')"></div>
+    <div class="about-body">
+      <p class="sec-label">Our Story</p>
+      <h2 class="sec-title">Furniture Built to<br><span>Last a Lifetime</span></h2>
+      <p>Zelvora was founded with one belief — every Pakistani home deserves beautiful, durable, and thoughtfully designed furniture. We combine master craftsmanship with modern aesthetics to create pieces that stand the test of time.</p>
+      <ul class="about-list">
+        <li><span>✦</span> Premium solid &amp; engineered wood</li>
+        <li><span>✦</span> 500+ designs across all categories</li>
+        <li><span>✦</span> Custom sizing available</li>
+        <li><span>✦</span> Delivery across all of Pakistan</li>
+        <li><span>✦</span> Over 10,000 happy customers</li>
+      </ul>
+      <div class="about-stats">
+        <div class="astat"><strong>15+</strong><span>Years</span></div>
+        <div class="astat"><strong>500+</strong><span>Designs</span></div>
+        <div class="astat"><strong>10K+</strong><span>Clients</span></div>
+      </div>
+      <a href="#contact" class="btn-pri">Get in Touch</a>
+    </div>
+  </section>
+
+  <!-- TESTIMONIALS -->
+  <section class="sec bg-cream">
+    <div class="wrap">
+      <div class="sec-head center">
+        <p class="sec-label">Happy Customers</p>
+        <h2 class="sec-title">What People <span>Say</span></h2>
+      </div>
+      <div class="testi-grid">
+        <div class="testi-card">
+          <div class="testi-stars">★★★★★</div>
+          <p>"The wardrobe quality is absolutely outstanding. Exactly as shown — delivery was on time and the fitting team was professional."</p>
+          <div class="testi-foot">
+            <div class="testi-av">AR</div>
+            <div><b>Ayesha Raza</b><span>Lahore</span></div>
+          </div>
+        </div>
+        <div class="testi-card">
+          <div class="testi-stars">★★★★★</div>
+          <p>"Bought a full bedroom set. The finish is beautiful and the prices are very reasonable compared to other brands."</p>
+          <div class="testi-foot">
+            <div class="testi-av">MK</div>
+            <div><b>Muhammad Kamran</b><span>Karachi</span></div>
+          </div>
+        </div>
+        <div class="testi-card">
+          <div class="testi-stars">★★★★★</div>
+          <p>"Our kitchen cabinets look stunning. The installation team was amazing. Highly recommend Zelvora to everyone!"</p>
+          <div class="testi-foot">
+            <div class="testi-av">SF</div>
+            <div><b>Sara Farooq</b><span>Islamabad</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section class="sec" id="contact">
+    <div class="wrap contact-grid">
+      <div class="contact-left">
+        <p class="sec-label">Get in Touch</p>
+        <h2 class="sec-title">Visit Our <span>Showroom</span></h2>
+        <p class="contact-desc">Come experience our furniture in person. Our experts will help you find the perfect pieces for your home.</p>
+        <div class="cinfo-list">
+          <div class="cinfo">
+            <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+            <span>123 Garden Town, Lahore, Pakistan</span>
+          </div>
+          <div class="cinfo">
+            <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12 19.79 19.79 0 0 1 1.62 3.38 2 2 0 0 1 3.6 1.21h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.91 8.65a16 16 0 0 0 6.29 6.29l.95-.95a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+            <span>+92 300 1234567</span>
+          </div>
+          <div class="cinfo">
+            <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+            <span>hello@zelvora.pk</span>
+          </div>
+          <div class="cinfo">
+            <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+            <span>Mon–Sat: 10am – 8pm | Sun: 12pm – 6pm</span>
+          </div>
+        </div>
+      </div>
+      <form class="contact-form" onsubmit="sendMsg(event)">
+        <div class="frow">
+          <div class="fg"><label>Full Name</label><input type="text" placeholder="Your name" required/></div>
+          <div class="fg"><label>Phone</label><input type="tel" placeholder="+92 300 0000000"/></div>
+        </div>
+        <div class="fg"><label>Email</label><input type="email" placeholder="you@example.com" required/></div>
+        <div class="fg"><label>Interested In</label>
+          <select><option>Living Room</option><option>Bedroom</option><option>Kitchen</option><option>Dining</option><option>Office</option><option>Wardrobe</option><option>Other</option></select>
+        </div>
+        <div class="fg"><label>Message</label><textarea rows="4" placeholder="Tell us what you're looking for…"></textarea></div>
+        <button type="submit" class="btn-pri full">Send Message</button>
+        <p class="form-ok" id="form-ok">✓ Message sent! We'll reach out to you shortly.</p>
+      </form>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="wrap footer-top">
+      <div class="footer-brand">
+        <a href="index.html" class="logo logo-light"><span class="logo-z">Z</span>elvora</a>
+        <p>Premium furniture for modern Pakistani homes. Quality you can feel, style you'll love.</p>
+        <div class="socials">
+          <a href="https://www.facebook.com/zelvorafurniture" target="_blank" rel="noopener" aria-label="Facebook"><svg width="17" height="17" fill="currentColor" viewBox="0 0 24 24"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg></a>
+          <a href="https://www.instagram.com/zelvorafurniture" target="_blank" rel="noopener" aria-label="Instagram"><svg width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg></a>
+          <a href="https://www.youtube.com/@zelvorafurniture" target="_blank" rel="noopener" aria-label="YouTube"><svg width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path d="M22.54 6.42a2.78 2.78 0 0 0-1.95-1.95C18.88 4 12 4 12 4s-6.88 0-8.59.47a2.78 2.78 0 0 0-1.95 1.95C1 8.13 1 12 1 12s0 3.87.46 5.58a2.78 2.78 0 0 0 1.95 1.95C5.12 20 12 20 12 20s6.88 0 8.59-.47a2.78 2.78 0 0 0 1.95-1.95C23 15.87 23 12 23 12s0-3.87-.46-5.58z"/><polygon points="9.75 15.02 15.5 12 9.75 8.98 9.75 15.02" fill="currentColor" stroke="none"/></svg></a>
+          <a href="https://www.tiktok.com/@zelvorafurniture" target="_blank" rel="noopener" aria-label="TikTok"><svg width="17" height="17" fill="currentColor" viewBox="0 0 24 24"><path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-2.88 2.5 2.89 2.89 0 0 1-2.89-2.89 2.89 2.89 0 0 1 2.89-2.89c.28 0 .54.04.79.1V9.01a6.34 6.34 0 0 0-6.13 6.33 6.34 6.34 0 0 0 6.34 6.34 6.34 6.34 0 0 0 6.33-6.34V8.69a8.18 8.18 0 0 0 4.78 1.52V6.76a4.85 4.85 0 0 1-1.01-.07z"/></svg></a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h4>Shop</h4>
+        <a href="shop.html">All Products</a>
+        <a href="shop.html?f=new">New Arrivals</a>
+        <a href="shop.html?sale=1">Sale Items</a>
+        <a href="shop.html?cat=living">Living Room</a>
+        <a href="shop.html?cat=bedroom">Bedroom</a>
+        <a href="shop.html?cat=kitchen">Kitchen</a>
+      </div>
+      <div class="footer-col">
+        <h4>Customer Care</h4>
+        <a href="#contact">Track Your Order</a>
+        <a href="#contact">Return Policy</a>
+        <a href="#contact">Warranty Info</a>
+        <a href="#contact">FAQs</a>
+        <a href="#contact">Contact Us</a>
+        <a href="#contact">Book a Consultation</a>
+      </div>
+      <div class="footer-col">
+        <h4>Company</h4>
+        <a href="#about">About Zelvora</a>
+        <a href="mailto:careers@zelvora.pk">Careers</a>
+        <a href="#contact">Showroom Locations</a>
+        <a href="mailto:press@zelvora.pk">Press</a>
+        <a href="#contact">Privacy Policy</a>
+      </div>
+    </div>
+    <div class="footer-btm">
+      <p>© 2026 Zelvora. All rights reserved. &nbsp;|&nbsp; Made with ♥ in Pakistan</p>
+      <div class="pay-icons">
+        <span>JazzCash</span>
+        <span>EasyPaisa</span>
+        <span>Visa</span>
+        <span>Mastercard</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- INQUIRY SIDEBAR -->
+  <div class="cart-backdrop" id="cart-backdrop" onclick="closeCart()"></div>
+  <div class="cart-sidebar" id="cart-sidebar">
+    <div class="cart-head">
+      <h3>Inquiry List</h3>
+      <button onclick="closeCart()">✕</button>
+    </div>
+    <div class="cart-items" id="cart-items"><p class="cart-empty">Your inquiry list is empty.</p></div>
+    <div class="cart-foot">
+      <div class="cart-total"><span>Total Estimated</span><strong id="cart-total-val">Rs. 0</strong></div>
+      <a href="#" class="btn-pri full" onclick="sendInquiryWhatsApp(event)">Send WhatsApp Inquiry</a>
+    </div>
+  </div>
+
+  <!-- WISHLIST SIDEBAR -->
+  <div class="cart-backdrop" id="wishlist-backdrop" onclick="closeWishlistSidebar()"></div>
+  <div class="cart-sidebar" id="wishlist-sidebar">
+    <div class="cart-head">
+      <h3>Wishlist Favorites</h3>
+      <button onclick="closeWishlistSidebar()">✕</button>
+    </div>
+    <div class="cart-items" id="wishlist-items"><p class="cart-empty">Your wishlist is empty.</p></div>
+    <div class="cart-foot">
+      <button class="btn-pri full" onclick="addAllWishlistToInquiry(event)">Add All to Inquiry List</button>
+    </div>
+  </div>
+
+  <!-- PROFILE SIDEBAR -->
+  <div class="cart-backdrop" id="profile-backdrop" onclick="closeProfileSidebar()"></div>
+  <div class="cart-sidebar" id="profile-sidebar">
+    <div class="cart-head">
+      <h3>Customer Profile</h3>
+      <button onclick="closeProfileSidebar()">✕</button>
+    </div>
+    <div class="cart-items" style="padding: 24px; display: flex; flex-direction: column; gap: 16px; overflow-y: auto;">
+      <p style="font-size: 13.5px; color: var(--muted); margin-bottom: 8px; line-height: 1.5;">
+        Save your contact details locally to speed up WhatsApp catalog inquiries.
+      </p>
+      <div class="fg">
+        <label>Your Name</label>
+        <input type="text" id="prof-name" placeholder="E.g., Ayesha Khan">
+      </div>
+      <div class="fg">
+        <label>Phone Number</label>
+        <input type="tel" id="prof-phone" placeholder="E.g., +92 300 1234567">
+      </div>
+      <div class="fg">
+        <label>Delivery City</label>
+        <input type="text" id="prof-city" placeholder="E.g., Lahore">
+      </div>
+      <div class="fg">
+        <label>Delivery Address</label>
+        <textarea id="prof-address" rows="3" placeholder="E.g., Gulberg III" style="resize: none;"></textarea>
+      </div>
+      <button class="btn-pri" style="margin-top: 8px;" onclick="saveProfile(event)">Save Details</button>
+      <p id="prof-saved-msg" style="display: none; color: #2c7a2c; font-size: 13.5px; text-align: center; font-weight: 500;">✓ Profile saved locally!</p>
+    </div>
+  </div>
+
+  <script src="js/script.js"></script>
+</body>
+</html>
